@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TasteHub | Ultimate Luxury Identity</title>
+    <style>
+        :root {
+            --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            --text-dark: #231f20;   
+            --accent-gold: #b38b32; /* Slightly deeper gold for better "press" effect */
+            --card-width: 580px;
+            --card-height: 330px;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: #e5e5e7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            perspective: 2000px; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        #flip-toggle { display: none; }
+
+        #flip-toggle:checked + .card-container {
+            transform: rotateY(180deg);
+        }
+
+        .card-container {
+            width: var(--card-width);
+            height: var(--card-height);
+            position: relative;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+            display: block; 
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden; 
+            background-color: #ffffff;
+            /* Using your geometric background but layering a "paper grain" texture over it */
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0.1)),
+                url('10628431-fond-de-motif-geometrique-moderne-abstrait-vectoriel.jpg');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            padding: 45px;
+            box-sizing: border-box;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            /* This creates the microscopic "paper" feel */
+            filter: contrast(1.02) brightness(1.01);
+        }
+
+        /* --- OPTION 5: THE LETTERPRESS (DEBOSSED) EFFECT --- */
+        .letterpress {
+            /* This shadow creates the illusion of depth, like the text is sunk into the card */
+            text-shadow: 
+                0px 1px 1px rgba(255, 255, 255, 0.8), 
+                0px -1px 1px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-front {
+            z-index: 2;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            justify-content: space-between;
+        }
+
+        h1 {
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin: 0;
+            color: var(--text-dark);
+        }
+
+        .website-url {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent-gold);
+            text-decoration: none;
+            margin-top: 8px;
+            display: inline-block;
+        }
+
+        .label {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .value {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        footer {
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            padding-top: 18px;
+        }
+
+        .back-logo {
+            font-size: 60px;
+            letter-spacing: -3px;
+            color: var(--text-dark);
+        }
+
+        .subtitle {
+            letter-spacing: 6px; 
+            text-transform: uppercase; 
+            font-size: 10px; 
+            color: var(--accent-gold);
+            margin-top: 15px;
+            font-weight: 700;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <input type="checkbox" id="flip-toggle">
+
+    <label for="flip-toggle" class="card-container">
+        
+        <div class="card-face card-front">
+            <h1 class="back-logo letterpress">TasteHub</h1>
+            <p class="subtitle letterpress">Modern Dining Experience</p>
+        </div>
+
+        <div class="card-face card-back">
+            <header>
+                <h1 class="letterpress">TasteHub</h1>
+                <a href="https://tastehub.my" class="website-url letterpress">tastehub.my</a>
+            </header>
+
+            <div class="grid">
+                <div>
+                    <span class="label letterpress">Location</span>
+                    <p class="value letterpress">No. 18, Ground Floor<br>Jalan Kampung Nyabor<br>96000 Sibu, Sarawak</p>
+                </div>
+                <div>
+                    <span class="label letterpress">Hours</span>
+                    <p class="value letterpress"><strong>M–F:</strong> 11 AM – 10 PM<br><strong>S–S:</strong> 10 AM – 11 PM</p>
+                </div>
+            </div>
+
+            <footer>
+                <span class="label letterpress" style="font-size: 9px;">Registered Office</span>
+                <p class="value letterpress" style="font-size: 11px; color: #666;">Lot 12, 2nd Floor Lorong Pedada 7, 96000 Sibu, Sarawak</p>
+            </footer>
+        </div>
+        
+    </label>
+
+</body>
+</html>
